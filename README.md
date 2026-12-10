@@ -51,6 +51,18 @@ Traffic is encrypted end to end with **WireGuard**. Devices connect **directly t
 - **LAN-style games** with friends
 - Opening a **private web app** or database without exposing it to the internet
 
+## Benchmarks
+
+Real transfers between two laptops, one on Linux sending to one on Windows.
+
+| Setup | Path | Median delay | File transfer |
+|---|---|---|---|
+| Both on one 5 GHz phone hotspot | Direct, local | 6 ms | 126 to 157 Mbit/s |
+| Two separate mobile hotspots | Direct, over the internet | 88 ms | about 7 Mbit/s |
+| Two separate mobile hotspots | Through the relay | 156 ms | about 4.5 Mbit/s |
+
+<sub>Measured in December 2026. On separate hotspots the sender's mobile upload was only about 10 Mbit/s, which set the ceiling. The relay row forces only the sending side through the relay. The last two rows are averages of three alternating runs and speeds varied widely between runs. Your results will depend on your networks.</sub>
+
 ## Install
 
 Get the files from the **[latest release](https://github.com/Sankalprai224/burrow-app/releases/latest)**.
