@@ -61,7 +61,7 @@ Real transfers between two laptops, one on Linux sending to one on Windows.
 | Two separate mobile hotspots | Direct, over the internet | 88 ms | about 7 Mbit/s |
 | Two separate mobile hotspots | Through the relay | 156 ms | about 4.5 Mbit/s |
 
-<sub>Measured in December 2026. On separate hotspots the sender's mobile upload was only about 10 Mbit/s, which set the ceiling. The relay row forces only the sending side through the relay. The last two rows are averages of three alternating runs and speeds varied widely between runs. Your results will depend on your networks.</sub>
+<sub>Measured in December 2026. On separate hotspots, a speed test run afterwards showed the sender's mobile upload at only about 10 Mbit/s, which is the likely ceiling. The relay row forces only the sending side through the relay. The last two rows are averages of three alternating runs and speeds varied widely between runs. Your results will depend on your networks.</sub>
 
 ## Install
 
