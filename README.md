@@ -84,9 +84,25 @@ burrow gui
 ### Updating
 Install the new release over the old one, then switch Burrow **off and on again** so the new version takes over. Your login and device keys are kept.
 
+## Build it yourself
+
+The source has no built-in server. [Run your own](deploy/README.md), then build the client with Go 1.23 or later:
+
+```sh
+go build -o burrow ./cmd/burrow
+./burrow login --server https://vpn.example.com:8080 --relay wss://vpn.example.com:8443/derp
+```
+
+To make builds that already point at your server, put these in `release.env` (ignored by git) and run `scripts/package-linux.sh` or `scripts/package-windows.sh`:
+
+```sh
+BURROW_SERVER=https://vpn.example.com:8080
+BURROW_RELAY=wss://vpn.example.com:8443/derp
+```
+
 ## Good to know
 
-- These builds connect to a private server where **new sign-ups are closed**.
+- The released builds connect to a private server where **new sign-ups are closed**.
 - Burrow runs on Windows and Linux. There are no phone or macOS apps.
 - Speed between two devices is limited by the slower of the sender's upload and the receiver's download.
 - Some networks block direct connections; the relay is used then.
@@ -94,4 +110,4 @@ Install the new release over the old one, then switch Burrow **off and on again*
 
 ---
 
-<div align="center"><sub>This repository holds downloads only.</sub></div>
+<div align="center"><sub>MIT licensed. See <a href="LICENSE">LICENSE</a>.</sub></div>

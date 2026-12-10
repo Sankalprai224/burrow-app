@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burrow</title>
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></symbol><symbol id="i-stats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></symbol><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 11l8-5M8 13l8 5"/></symbol><symbol id="i-speed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/></symbol><symbol id="i-health" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"/></symbol><symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M6.5 7a8 8 0 1 0 11 0"/></symbol></svg>
+<div id="toasts" role="status" aria-live="polite"></div>
+<dialog id="ask"><form method="dialog"><p id="askmsg"></p><div class="row end"><button value="no">Cancel</button><button value="yes" class="primary">Continue</button></div></form></dialog>
+
+<form class="card" id="login" hidden>
+  <img src="/icon.svg" alt="" width="72" height="72" class="logo">
+  <h1>Burrow</h1>
+  <input id="name" placeholder="Name" autocomplete="name" hidden>
+  <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button class="primary" id="submit">Sign in</button>
+  <button type="button" class="link" id="mode">Create an account</button>
+  <p class="err" id="loginerr" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <aside>
+    <div class="brand"><img src="/icon.svg" alt="" width="30" height="30">Burrow</div>
+    <div class="me">
+      <div class="grow"><strong id="status">Disconnected</strong><div class="mute grow" id="host"></div></div>
+      <button class="switch" id="toggle" role="switch" aria-label="Connect"><i></i></button>
+    </div>
+    <nav>
+      <span class="group">Network</span>
+      <a href="#home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+      <a href="#stats"><svg class="ico" aria-hidden="true"><use href="#i-stats"/></svg>Stats</a>
+      <span class="group">Tools</span>
+      <a href="#files"><svg class="ico" aria-hidden="true"><use href="#i-files"/></svg>Files</a>
+      <a href="#sharing"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>Sharing</a>
+      <a href="#speed"><svg class="ico" aria-hidden="true"><use href="#i-speed"/></svg>Speed test</a>
+    </nav>
+    <input id="search" type="search" placeholder="Search devices" aria-label="Search devices">
+    <div id="devices"></div>
+    <nav class="foot">
+      <a href="#diagnostics"><svg class="ico" aria-hidden="true"><use href="#i-health"/></svg>Diagnostics</a>
+      <a href="#settings"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg>Settings</a>
+      <span class="mute" id="version"></span>
+    </nav>
+  </aside>
+  <main>
+
+    <section id="home">
+      <div class="card hero" id="hero">
+        <button class="orb" id="power" aria-label="Connect"><svg class="ico" aria-hidden="true"><use href="#i-power"/></svg></button>
+        <div class="grow"><h1 id="headline">Disconnected</h1><div class="mute" id="detail"></div></div>
+        <button class="ip bigip" id="myip" title="Copy">-</button>
+      </div>
+      <div class="tiles">
+        <div class="card tile"><span class="mute">Devices online</span><strong class="big" id="online">0</strong></div>
+        <div class="card tile"><span class="mute">Connection</span><strong class="big" id="kind">-</strong></div>
+        <div class="card tile"><span class="mute">Download</span><strong class="big" id="homedown">-</strong><svg class="spark s1line" id="homedownspark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg></div>
+        <div class="card tile"><span class="mute">Upload</span><strong class="big" id="homeup">-</strong><svg class="spark s2line" id="homeupspark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg></div>
+      </div>
+      <div class="card fill">
+        <div class="row"><h2>Your network</h2><span class="mute">Solid line: peer to peer. Dashed: relay. Click a device for details.</span></div>
+        <svg id="map" viewBox="0 0 800 340" role="img" aria-label="Map of this device and its peers"></svg>
+      </div>
+    </section>
+
+    <section id="device" hidden>
+      <div class="card hero">
+        <div class="avatar" id="davatar"></div>
+        <div class="grow"><h1 id="dname"></h1><div class="mute" id="dstate"></div></div>
+        <form id="rename" class="row"><input id="alias" maxlength="32" placeholder="Rename this device" aria-label="New name"><button>Save</button></form>
+        <button class="primary" id="dsend">Send files</button>
+      </div>
+      <div class="card"><h2>Address</h2><div class="row" id="dnamerow"><span class="mute">Name</span><button class="ip" id="dhost" title="Copy"></button></div><div class="row"><span class="mute">Burrow IP</span><button class="ip" id="dip" title="Copy"></button></div></div>
+      <div class="card"><h2>Open</h2>
+        <div class="actions">
+          <button data-action="rdp">Remote Desktop</button>
+          <button data-action="ssh">SSH</button>
+          <input id="sshuser" placeholder="SSH user name (optional)" aria-label="SSH user name">
+          <button data-action="moonlight">Moonlight</button>
+        </div>
+        <p class="mute">The other device must have the matching server running. In Moonlight, add the IP above.</p>
+      </div>
+      <div class="tiles">
+        <div class="card tile"><span class="mute">Path</span><strong class="big" id="dpath">-</strong></div>
+        <div class="card tile"><span class="mute">Latency</span><strong class="big" id="dlatency">-</strong></div>
+        <div class="card tile"><span class="mute">Packet loss</span><strong class="big" id="dloss">-</strong></div>
+        <div class="card tile"><span class="mute">Received</span><strong class="big" id="drx">-</strong></div>
+        <div class="card tile"><span class="mute">Sent</span><strong class="big" id="dtx">-</strong></div>
+      </div>
+    </section>
+
+    <section id="stats" hidden>
+      <div class="card empty" id="nostats"><svg class="ico" aria-hidden="true"><use href="#i-stats"/></svg><strong>No statistics yet</strong><span class="mute">Connect to see speed, latency and packet loss.</span><button class="primary" id="statsconnect">Connect</button></div>
+      <div id="statsbody">
+        <div class="tiles">
+          <div class="card tile"><span class="mute">Download</span><strong class="big" id="down">-</strong><svg class="spark s1line" id="downspark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg></div>
+          <div class="card tile"><span class="mute">Upload</span><strong class="big" id="up">-</strong><svg class="spark s2line" id="upspark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg></div>
+          <div class="card tile"><span class="mute">Latency (average)</span><strong class="big" id="latency">-</strong></div>
+          <div class="card tile"><span class="mute">Packets lost</span><strong class="big" id="loss">-</strong></div>
+          <div class="card tile"><span class="mute">Uptime</span><strong class="big" id="uptime">-</strong></div>
+          <div class="card tile"><span class="mute">NAT type</span><strong id="nat">-</strong></div>
+        </div>
+        <div class="card">
+          <div class="row"><h2>Speed, last 2 minutes</h2><div class="legend"><span><i class="s1"></i>Download</span><span><i class="s2"></i>Upload</span></div></div>
+          <svg id="chart" viewBox="0 0 600 160" role="img" aria-label="Download and upload speed over time"></svg>
+          <div class="mute" id="readout">Hover the chart for values.</div>
+        </div>
+        <div class="card scroll"><h2>Per device</h2>
+          <table><thead><tr><th>Device</th><th>Path</th><th>Latency</th><th>Loss</th><th>Received</th><th>Sent</th></tr></thead><tbody id="rows"></tbody></table>
+          <p class="mute" id="limiter"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="files" hidden>
+      <div class="cols">
+      <div class="card">
+        <label class="row">Send to <select id="target"></select></label>
+        <div id="drop" tabindex="0">
+          <strong>Drop files here</strong>
+          <span class="mute">or paste files or text with Ctrl+V</span>
+          <button id="browse">Choose files</button>
+          <input type="file" id="picker" multiple hidden>
+        </div>
+        <textarea id="text" rows="3" placeholder="Or type text to put in the other device's inbox"></textarea>
+        <button class="primary" id="sendtext">Send text</button>
+        <ul id="outbox"></ul>
+      </div>
+      <div class="card">
+        <div class="row"><h2>Received</h2><button id="openinbox">Open folder</button></div>
+        <div class="mute" id="inboxdir"></div>
+        <ul id="inbox"></ul>
+      </div>
+      </div>
+    </section>
+
+    <section id="sharing" class="narrow" hidden>
+      <form class="card" id="shareform">
+        <h2>Share a device</h2>
+        <p class="mute">Your friend needs their own Burrow account. They can reach only what you choose, on only that device.</p>
+        <label class="field">Device <select id="sharedevice"></select></label>
+        <label class="field">Friend's email <input id="shareemail" type="email" required></label>
+        <label class="field">They can reach <select id="sharewhat">
+          <option value="sunshine">Game streaming (Moonlight / Sunshine)</option>
+          <option value="tcp:3389,udp:3389">Remote Desktop</option>
+          <option value="tcp:22">SSH</option>
+          <option value="tcp:80,tcp:443">Web server</option>
+          <option value="">Specific ports...</option>
+          <option value="all">Everything on this device</option>
+        </select></label>
+        <input id="shareports" placeholder="For example tcp:8080, udp:5000-5010" aria-label="Ports" hidden>
+        <label class="field">For <select id="sharehours">
+          <option value="0">Until I remove it</option><option value="1">1 hour</option><option value="4">4 hours</option>
+          <option value="24">1 day</option><option value="168">1 week</option>
+        </select></label>
+        <button class="primary">Share</button> <span class="mute" id="shared"></span>
+      </form>
+      <div class="card"><h2>Shared by you</h2><ul id="owned"></ul></div>
+      <div class="card"><h2>Shared with you</h2><ul id="received"></ul></div>
+    </section>
+
+    <section id="speed" class="narrow" hidden>
+      <div class="card">
+        <h2>Test the speed to another device</h2>
+        <p class="mute">Measures what this device can send to the other one. It takes up to a minute and uses up to about 60 MB of real data, so mind your mobile data.</p>
+        <div class="row"><select id="speedpeer" aria-label="Device"></select><button class="primary" id="speedrun">Start test</button></div>
+      </div>
+      <div class="card empty" id="nospeed"><svg class="ico" aria-hidden="true"><use href="#i-speed"/></svg><strong>No test yet</strong><span class="mute">Pick a device above and start. Results appear here.</span></div>
+      <div class="tiles" id="speedtiles">
+        <div class="card tile"><span class="mute">Usable speed</span><strong class="big" id="capacity">-</strong></div>
+        <div class="card tile"><span class="mute">Suggested stream bitrate</span><strong class="big" id="bitrate">-</strong></div>
+      </div>
+      <p class="err" id="speederr"></p>
+      <div class="card scroll" id="speedsteps"><h2>Steps</h2>
+        <table><thead><tr><th>Sent at</th><th>Arrived</th><th>Lost</th><th>Added delay</th></tr></thead><tbody id="speedrows"></tbody></table>
+      </div>
+    </section>
+
+    <section id="diagnostics" class="narrow" hidden>
+      <div class="card">
+        <div class="row"><h2>Health checks</h2><button id="recheck">Check again</button></div>
+        <ul id="checks"></ul>
+      </div>
+      <div class="card">
+        <div class="row"><h2>Bug report</h2><button id="bugreport">Save report</button></div>
+        <p class="mute" id="bugpath">A text file with your setup, passwords and tokens removed.</p>
+      </div>
+      <div class="card"><h2>Connection log</h2><pre id="log"></pre></div>
+    </section>
+
+    <section id="settings" class="narrow" hidden>
+      <div class="card"><h2>Theme</h2><div id="themes" role="radiogroup" aria-label="Theme"></div></div>
+      <div class="card">
+        <h2>Upload speed limit</h2>
+        <p class="mute">Keeping uploads a little under what your network can carry stops lag building up while streaming.</p>
+        <label class="field">Limit in Mbit/s (0 for none) <input id="limit" type="number" min="0" max="1000" step="0.5"></label>
+        <label class="check"><input type="checkbox" id="autoshape"> Adjust automatically (tests the network when you connect, 10-30 MB each time; applies from the next connect)</label>
+        <button id="savelimit">Save</button> <span class="mute" id="limitsaved"></span>
+      </div>
+      <div class="card" id="failover">
+        <h2>Backup link (second hotspot)</h2>
+        <p class="mute">If the first network drops, traffic moves to the second. This does not add their speeds together. Takes effect the next time you connect.</p>
+        <label class="row">Main network <select id="link1"></select></label>
+        <label class="row">Backup network <select id="link2"></select></label>
+        <button id="savelinks">Save</button> <span class="mute" id="saved"></span>
+      </div>
+      <div class="card row"><span>Sign out on this device</span><button id="logout">Log out</button></div>
+      <details class="card" id="dangerzone">
+        <summary class="dangerbtn">Delete account...</summary>
+      <form id="delete">
+        <p class="mute">Permanently removes your account, every paired device and every share. This cannot be undone.</p>
+        <input id="delpass" type="password" placeholder="Your password" autocomplete="current-password" required>
+        <label class="check"><input type="checkbox" id="delsure" required> I understand this is permanent</label>
+        <button class="dangerbtn">Delete my account</button>
+      </form>
+      </details>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body></html>
