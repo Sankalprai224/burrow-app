@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+release.env
+
+*.pem
+*.key
+private.key
+scale-key.pem
+cookies.txt
+
+/burrow
+/scale-tester
+/control-plane
+/relay
+
+deploy/*.env
+deploy/setup_db.sql
+
+# local artifacts
+benchmark/bin/
+Pasted image.png
+*.exe
+dist/
