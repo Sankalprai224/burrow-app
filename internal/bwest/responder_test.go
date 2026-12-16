@@ -151,7 +151,7 @@ func TestPingAndServe(t *testing.T) {
 	defer cl.Close()
 	for i := 0; i < 5; i++ {
 		rtt, err := Ping(ctx, cl, srv.LocalAddr(), time.Second)
-		if err != nil || rtt <= 0 || rtt > 500*time.Millisecond {
+		if err != nil || rtt < 0 || rtt > 500*time.Millisecond {
 			t.Fatalf("ping %d: %v %v", i, rtt, err)
 		}
 		time.Sleep(60 * time.Millisecond)

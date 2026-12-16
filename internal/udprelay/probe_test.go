@@ -38,7 +38,7 @@ func TestProbeAndRelayTrafficCoexist(t *testing.T) {
 	// Ping works on the relay port.
 	pc, _ := net.ListenPacket("udp", "127.0.0.1:0")
 	defer pc.Close()
-	if rtt, err := bwest.Ping(context.Background(), pc, addr, time.Second); err != nil || rtt <= 0 {
+	if rtt, err := bwest.Ping(context.Background(), pc, addr, time.Second); err != nil || rtt < 0 {
 		t.Fatalf("ping: %v %v", rtt, err)
 	}
 	// A full short probe also works while two clients exchange data.

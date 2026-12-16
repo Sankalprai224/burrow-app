@@ -8,6 +8,8 @@
 
 [![Latest release](https://img.shields.io/github/v/release/Sankalprai224/burrow-app?style=for-the-badge&color=f5b942&label=download)](https://github.com/Sankalprai224/burrow-app/releases/latest)
 ![Platforms](https://img.shields.io/badge/Windows%20%7C%20Linux-16130f?style=for-the-badge)
+[![CI](https://img.shields.io/github/actions/workflow/status/Sankalprai224/burrow-app/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Sankalprai224/burrow-app/actions)
+![License](https://img.shields.io/github/license/Sankalprai224/burrow-app?style=for-the-badge&color=16130f)
 ![Built with Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 ![WireGuard](https://img.shields.io/badge/WireGuard-88171A?style=for-the-badge&logo=wireguard&logoColor=white)
 
@@ -103,11 +105,11 @@ BURROW_RELAY=wss://vpn.example.com:8443/derp
 ## Good to know
 
 - The released builds connect to a private server where **new sign-ups are closed**.
-- Burrow runs on Windows and Linux. There are no phone or macOS apps.
+- Burrow runs on Windows and Linux. There are no phone apps.
 - Speed between two devices is limited by the slower of the sender's upload and the receiver's download.
 - Some networks block direct connections; the relay is used then.
 - The backup-link setting works on Linux only.
 
 ---
 
-<div align="center"><sub>MIT licensed. See <a href="LICENSE">LICENSE</a>.</sub></div>
+<div align="center"><sub>MIT licensed. See <a href="LICENSE">LICENSE</a>. Contributions welcome: <a href="CONTRIBUTING.md">CONTRIBUTING.md</a>. Security issues: <a href="SECURITY.md">SECURITY.md</a>.</sub></div>
